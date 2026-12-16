@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda de Fechas y Eventos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e293b" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <h1>Mis Fechas y Eventos</h1>
+        <p class="subtitle" id="currentPeriodLabel">Cargando fecha...</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-small" id="todayBtn">Hoy</button>
+        <button type="button" class="btn btn-small hidden" id="installAppBtn">Instalar app</button>
+      </div>
+    </header>
+
+    <!-- Controles de vista y expansión -->
+    <section class="card controls-bar">
+      <div class="view-switch">
+        <button type="button" class="tab-btn active" data-view="month">Mensual</button>
+        <button type="button" class="tab-btn" data-view="week">Semanal vertical</button>
+      </div>
+
+      <div class="nav-controls">
+        <button type="button" class="icon-btn" id="prevBtn" title="Anterior">◀</button>
+        <button type="button" class="icon-btn" id="nextBtn" title="Siguiente">▶</button>
+        <button type="button" class="btn btn-small" id="toggleExpandBtn">Expandir</button>
+      </div>
+    </section>
+
+    <!-- Calendario expandible (Mensual o Semanal Vertical) -->
+    <section class="card calendar-card" id="calendarCard">
+      <div id="monthView" class="month-view">
+        <div class="weekdays-row">
+          <span>Lun</span>
+          <span>Mar</span>
+          <span>Mié</span>
+          <span>Jue</span>
+          <span>Vie</span>
+          <span>Sáb</span>
+          <span>Dom</span>
+        </div>
+        <div class="month-grid" id="monthGrid"></div>
+      </div>
+
+      <div id="weekView" class="week-vertical hidden"></div>
+    </section>
+
+    <!-- Nuevo evento -->
+    <section class="card form-card">
+      <h2>Nuevo evento o recordatorio</h2>
+      <form id="eventForm" class="event-form">
+        <div class="form-row">
+          <label for="eventTitle">Título</label>
+          <input type="text" id="eventTitle" placeholder="Ej: Entrega proyecto o cita" required />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="eventDate">Fecha</label>
+            <input type="date" id="eventDate" required />
+          </div>
+          <div class="form-row">
+            <label for="eventTime">Hora (opcional)</label>
+            <input type="time" id="eventTime" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="eventNote">Nota corta</label>
+          <input type="text" id="eventNote" placeholder="Detalles, lugar o recordatorio..." />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar evento</button>
+      </form>
+    </section>
+
+    <!-- Eventos del día seleccionado -->
+    <section class="card events-card">
+      <div class="events-header">
+        <h2 id="selectedDateTitle">Eventos del día</h2>
+        <span class="badge" id="eventCountBadge">0</span>
+      </div>
+      <ul class="events-list" id="eventsList"></ul>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.warn("Error registrando Service Worker:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
